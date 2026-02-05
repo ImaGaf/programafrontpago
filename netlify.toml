@@ -1,0 +1,30 @@
+# netlify.toml - Configuración para deployment en Netlify
+
+[build]
+  # Directorio donde está el proyecto frontend
+  base = "pagoseguro-frontend"
+  # Comando de build
+  command = "npm run build"
+  # Directorio de salida del build
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Configurar en Netlify Dashboard > Site settings > Environment variables
+  # VITE_API_URL = "https://pagoseguro-backend.onrender.com/api/v1"
+
+# Redirecciones para SPA (Single Page Application)
+# Todas las rutas redirigen a index.html para que Vue Router maneje el routing
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Headers de seguridad
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-XSS-Protection = "1; mode=block"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

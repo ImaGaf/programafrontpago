@@ -23,7 +23,7 @@ export const config = {
   },
   
   cors: {
-    origin: process.env.CORS_ORIGIN || 'http://localhost:4000 ',
+    origin: process.env.CORS_ORIGIN || 'https://pagoseguroelgranito.netlify.app',
     credentials: process.env.CORS_CREDENTIALS === 'true',
   },
   
@@ -37,7 +37,7 @@ export const config = {
   },
   
   frontend: {
-    url: process.env.FRONTEND_URL || 'http://localhost:4000',
+    url: process.env.FRONTEND_URL || 'https://pagoseguroelgranito.netlify.app',
   },
   databaseUrl: process.env.DATABASE_URL || 'postgres://user:password@localhost:5432/database_name',
 };
